@@ -1,0 +1,24 @@
+<h2>Top {{ major }} Programs ({{ study_location }})</h2>
+
+{% if results %}
+  {% for r in results %}
+    <div style="background:#fff;padding:15px;margin:10px 0;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,0.1);">
+      <h3 style="margin-bottom:6px;">
+        {{ r.program_name }}
+        {% if r.university_name and r.university_name != "Unknown Institution" %}
+          <span style="color:#3498db;font-weight:bold;">({{ r.university_name }})</span>
+        {% endif %}
+      </h3>
+      {% if r.url %}
+        <a href="{{ r.url }}" target="_blank" style="color:#007bff;text-decoration:none;font-weight:500;">
+          Read more
+        </a>
+      {% else %}
+        <span style="color:gray;">No link available</span>
+      {% endif %}
+    </div>
+  {% endfor %}
+
+{% else %}
+  <p>No results found. Try another major or location.</p>
+{% endif %}
